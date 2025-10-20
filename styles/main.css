@@ -1,0 +1,42 @@
+/* Global styles for Saffron Pantry */
+:root {
+  --ink: #0B132B;
+  --clay: #313852;
+  --coral: #EF6F6C;
+  --saffron: #F2A65A;
+  --sand: #FCF8F3;
+  --peach: #FFE8D6;
+  --steel: #6C7A89;
+}
+
+html { scroll-behavior: smooth; }
+
+/**** Accessibility ****/
+:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+
+/**** Motion preferences ****/
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/**** Utilities ****/
+.shadow-smooth { box-shadow: 0 10px 30px rgba(11, 19, 43, 0.07); }
+
+/**** Landing micro-interactions ****/
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/**** App specific ****/
+.view.hidden { display: none; }
+.view.active { display: block; }
+
+.recipe-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(11, 19, 43, 0.12); }
+
+.badge-favorite { color: #f59e0b; }
+
+.tag-selected { background: var(--saffron); color: var(--ink); }
+
+.grocery-item.checked { opacity: 0.6; text-decoration: line-through; }
+
+/* Prevent buttons from wrapping text */
+.btn-primary, .btn-accent, .btn-ghost { white-space: nowrap; }
